@@ -14,11 +14,13 @@ peerDependencyRules:
 
 # Angular 20.3.29 pins two build-only dependencies below their first patched
 # releases. Keep the overrides scoped to that builder so the runtime dependency
-# graph and Vitest's independent Vite version remain untouched.
+# graph remains untouched.
 # Advisories: GHSA-x9g3-xrwr-cwfg and GHSA-fx2h-pf6j-xcff.
 overrides:
   "@angular/build@20.3.29>piscina": "5.2.0"
-  "@angular/build@20.3.29>vite": "7.3.5"
+  "@angular/build@20.3.29>vite": "7.3.8"
+  # CVE-2026-140097 also affects the Vite 8 toolchain.
+  "vite@>=8.2.0 <8.2.5": "8.2.6"
   # unifont 0.7.5 raises its undici dependency above this repository's tested
   # Node 22.13 floor. Astro 7.2.2 accepts the compatible 0.7.4 patch release.
   "astro@7.2.2>unifont": "0.7.4"
